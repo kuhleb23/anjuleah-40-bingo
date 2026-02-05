@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjuleah’s 40th Birthday Bingo</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background:#111;
+  color:#fff;
+  padding:16px;
+}
+h2, p { text-align:center; }
+table {
+  width:100%;
+  max-width:520px;
+  margin:20px auto;
+  border-collapse:collapse;
+}
+td {
+  border:1px solid #444;
+  padding:8px;
+  font-size:14px;
+  text-align:center;
+  vertical-align:top;
+}
+input {
+  width:95%;
+  margin-top:4px;
+}
+.free {
+  background:#333;
+  font-weight:bold;
+}
+.rules {
+  max-width:520px;
+  margin:20px auto;
+  font-size:14px;
+  opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Anjuleah’s 40th Birthday Bingo 🍻❄️</h2>
+<p id="status"></p>
+
+<table id="card"></table>
+
+<div class="rules">
+<b>Rules:</b><br>
+• When you mark a square, also write who did it<br>
+• If the same person completes the same actions = SUPER BINGO<br>
+• The person doing the actions cannot claim the win<br>
+• No stacking the deck or self-reporting wins
+</div>
+
+<script>
+const squares = [
+  "Asks a brewery if they have Coors Light",
+  "Says \"my knees hate this\"",
+  "Mentions college like it was yesterday",
+  "Takes a photo of a dive bar sign",
+  "Complains about the cold then refuses a hat",
+  "Recognizes a 2000s–2010s song immediately",
+  "Talks about bedtime before 10",
+  "Midwestern goodbye that lasts 15 minutes",
+  "Aggressively Googles reviews of spots while already inside",
+  "Mentions a podcast unsolicited",
+  "Says \"we used to do this every weekend\"",
+  "Takes a Boomerang for the gram",
+  "Group selfie attempt fails",
+  "Finds the closest cute coffee shop and grams it",
+  "Complains about loud music",
+  "Orders a beer they drank in their 20s",
+  "Mentions chiropractor or physical therapy",
+  "Worries about parking",
+  "Says \"this is actually really fun\" surprised",
+  "Orders drinks for everyone without asking what they actually want",
+  "Mentions hangover prevention strategy",
+  "Talks about Zillow or home prices",
+  "Says \"one more then I'm done\"",
+  "Ends the night with greasy food",
+  "Talks about being a girl dad",
+  "Complains about youth sports",
+  "Turns pic into Muppets",
+  "Husbands talk their favorite retired athletes",
+  "Someone in the group makes a new friend or friends",
+  "Someone mentions hearing a story on NPR or IPR"
+];
+
+function makeCards() {
+  let cards = [];
+  for (let i = 0; i < 6; i++) {
+    let pool = [...squares].sort(() => 0.5 - Math.random());
+    let card = pool.slice(0, 24);
+    card.splice(12, 0, "FREE SPACE 🎉");
+    cards.push(card);
+  }
+  return cards;
+}
+
+const cards = makeCards();
+let assigned = JSON.parse(localStorage.getItem("assignedCards") || "[]");
+
+if (assigned.length >= cards.length) {
+  document.getElementById("status").innerText =
+    "All bingo cards have been claimed.";
+} else {
+  let index = assigned.length;
+  assigned.push(index);
+  localStorage.setItem("assignedCards", JSON.stringify(assigned));
+
+  document.getElementById("status").innerText =
+    "You were randomly assigned Card #" + (index + 1);
+
+  let table = document.getElementById("card");
+  let card = cards[index];
+
+  for (let i = 0; i < 5; i++) {
+    let row = document.createElement("tr");
+    for (let j = 0; j < 5; j++) {
+      let cell = document.createElement("td");
+      let text = card[i * 5 + j];
+      cell.innerHTML =
+        "<div>" + text + "</div><input placeholder='Who did it?' />";
+      if (text.includes("FREE")) cell.className = "free";
+      row.appendChild(cell);
+    }
+    table.appendChild(row);
+  }
+}
+</script>
+
+</body>
+</html>
